@@ -1,0 +1,98 @@
+// use prisma-8
+
+enum DocType {
+  RESUME
+  CERTIFICATE
+  PORTFOLIO
+  OTHER
+}
+
+enum AppStatus {
+  DRAFT
+  APPROVED
+  SENT
+  REPLIED
+  INTERVIEW
+  REJECTED
+}
+
+model User {
+  id           Uuid              @id // same as the Supabase auth user id
+  email        String            @unique
+  createdAt    TimestamptzString @default(now())
+  documents    Document[]
+  companies    Company[]
+  jobs         Job[]
+  applications Application[]
+}
+
+model Document {
+  id          Uuid              @id @default(uuid())
+  userId      Uuid
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        DocType
+  fileName    String
+  storagePath String
+  parsed      Jsonb?
+  createdAt   TimestamptzString @default(now())
+
+  @@index([userId])
+}
+
+model Company {
+  id        Uuid              @id @default(uuid())
+  userId    Uuid
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  website   String?
+  notes     Jsonb?
+  createdAt TimestamptzString @default(now())
+  jobs      Job[]
+  contacts  Contact[]
+
+  @@index([userId])
+}
+
+model Job {
+  id           Uuid              @id @default(uuid())
+  userId       Uuid
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId    Uuid
+  company      Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  title        String
+  postingUrl   String?
+  description  String?
+  createdAt    TimestamptzString @default(now())
+  applications Application[]
+
+  @@index([userId])
+  @@index([companyId])
+}
+
+model Contact {
+  id        Uuid    @id @default(uuid())
+  companyId Uuid
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String?
+  email     String
+  sourceUrl String // where this address was publicly found
+
+  @@index([companyId])
+}
+
+model Application {
+  id           Uuid               @id @default(uuid())
+  userId       Uuid
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobId        Uuid
+  job          Job                @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  status       AppStatus          @default(DRAFT)
+  letterText   String?
+  gmailDraftId String?
+  sentAt       TimestamptzString?
+  followUpAt   TimestamptzString?
+  createdAt    TimestamptzString  @default(now())
+
+  @@index([userId])
+  @@index([jobId])
+}
