@@ -2,6 +2,7 @@
 
 enum DocType {
   RESUME
+  COVER_LETTER
   CERTIFICATE
   PORTFOLIO
   OTHER
@@ -24,6 +25,8 @@ model User {
   companies    Company[]
   jobs         Job[]
   applications Application[]
+
+  @@rls
 }
 
 model Document {
@@ -37,6 +40,7 @@ model Document {
   createdAt   TimestamptzString @default(now())
 
   @@index([userId])
+  @@rls
 }
 
 model Company {
@@ -51,6 +55,7 @@ model Company {
   contacts  Contact[]
 
   @@index([userId])
+  @@rls
 }
 
 model Job {
@@ -66,7 +71,9 @@ model Job {
   applications Application[]
 
   @@index([userId])
+  @@rls
   @@index([companyId])
+
 }
 
 model Contact {
@@ -78,6 +85,7 @@ model Contact {
   sourceUrl String // where this address was publicly found
 
   @@index([companyId])
+  @@rls
 }
 
 model Application {
@@ -92,7 +100,29 @@ model Application {
   sentAt       TimestamptzString?
   followUpAt   TimestamptzString?
   createdAt    TimestamptzString  @default(now())
+  campaignId    Uuid?
+  campaign      Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  companyName   String?
+  companyAddress String?
+  jobTitle      String?
+  toEmail       String?
+  subject       String?
+  attachmentIds Jsonb?
 
   @@index([userId])
+  @@rls
   @@index([jobId])
+}
+
+model Campaign {
+  id           Uuid              @id @default(uuid())
+  userId       Uuid
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  rawPostings  String?
+  createdAt    TimestamptzString @default(now())
+  applications Application[]
+
+  @@index([userId])
+  @@rls
 }

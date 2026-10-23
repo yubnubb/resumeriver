@@ -17,6 +17,7 @@ export function UploadForm() {
         Document type
         <select name="type" required className="rounded border px-3 py-2">
           <option value="RESUME">Résumé</option>
+          <option value="COVER_LETTER">Cover letter</option>
           <option value="CERTIFICATE">Certificate</option>
           <option value="PORTFOLIO">Portfolio</option>
           <option value="OTHER">Other</option>
