@@ -108,6 +108,7 @@ model Application {
   toEmail       String?
   subject       String?
   attachmentIds Jsonb?
+  letterChanges Jsonb?
 
   @@index([userId])
   @@rls

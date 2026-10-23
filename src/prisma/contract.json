@@ -165,6 +165,13 @@
                   "kind": "scalar"
                 }
               },
+              "letterChanges": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/jsonb@1",
+                  "kind": "scalar"
+                }
+              },
               "letterText": {
                 "nullable": true,
                 "type": {
@@ -295,6 +302,9 @@
                 },
                 "jobTitle": {
                   "column": "jobTitle"
+                },
+                "letterChanges": {
+                  "column": "letterChanges"
                 },
                 "letterText": {
                   "column": "letterText"
@@ -1052,6 +1062,11 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "letterChanges": {
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
+                  "nullable": true
+                },
                 "letterText": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1671,7 +1686,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d337e132489fa624e1f03265003ba4f02a63a98851af954aca2988864337f294"
+    "storageHash": "4b75ba8ea52d640c6608c2dff83931a0c680aa7f32207f23ba5702f8287020aa"
   },
   "execution": {
     "executionHash": "31d8dc7e88e4792a9cd59af3427621b4608dfb6654a3b83e96e8dff35053fee2",

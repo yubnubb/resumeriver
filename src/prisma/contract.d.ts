@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'d337e132489fa624e1f03265003ba4f02a63a98851af954aca2988864337f294'>;
+  StorageHashBase<'4b75ba8ea52d640c6608c2dff83931a0c680aa7f32207f23ba5702f8287020aa'>;
 export type ExecutionHash =
   ExecutionHashBase<'31d8dc7e88e4792a9cd59af3427621b4608dfb6654a3b83e96e8dff35053fee2'>;
 export type ProfileHash =
@@ -245,6 +245,7 @@ export type FieldOutputTypes = {
       readonly id: CodecTypes['pg/uuid@1']['output'];
       readonly jobId: CodecTypes['pg/uuid@1']['output'];
       readonly jobTitle: CodecTypes['pg/text@1']['output'] | null;
+      readonly letterChanges: CodecTypes['pg/jsonb@1']['output'] | null;
       readonly letterText: CodecTypes['pg/text@1']['output'] | null;
       readonly sentAt: CodecTypes['pg/timestamptz-string@1']['output'] | null;
       readonly status: 'DRAFT' | 'APPROVED' | 'SENT' | 'REPLIED' | 'INTERVIEW' | 'REJECTED';
@@ -312,6 +313,7 @@ export type FieldInputTypes = {
       readonly id: CodecTypes['pg/uuid@1']['input'];
       readonly jobId: CodecTypes['pg/uuid@1']['input'];
       readonly jobTitle: CodecTypes['pg/text@1']['input'] | null;
+      readonly letterChanges: CodecTypes['pg/jsonb@1']['input'] | null;
       readonly letterText: CodecTypes['pg/text@1']['input'] | null;
       readonly sentAt: CodecTypes['pg/timestamptz-string@1']['input'] | null;
       readonly status: 'DRAFT' | 'APPROVED' | 'SENT' | 'REPLIED' | 'INTERVIEW' | 'REJECTED';
@@ -379,6 +381,7 @@ export type StorageColumnTypes = {
       readonly id: CodecTypes['pg/uuid@1']['output'];
       readonly jobId: CodecTypes['pg/uuid@1']['output'];
       readonly jobTitle: CodecTypes['pg/text@1']['output'] | null;
+      readonly letterChanges: CodecTypes['pg/jsonb@1']['output'] | null;
       readonly letterText: CodecTypes['pg/text@1']['output'] | null;
       readonly sentAt: CodecTypes['pg/timestamptz-string@1']['output'] | null;
       readonly status: 'DRAFT' | 'APPROVED' | 'SENT' | 'REPLIED' | 'INTERVIEW' | 'REJECTED';
@@ -446,6 +449,7 @@ export type StorageColumnInputTypes = {
       readonly id: CodecTypes['pg/uuid@1']['input'];
       readonly jobId: CodecTypes['pg/uuid@1']['input'];
       readonly jobTitle: CodecTypes['pg/text@1']['input'] | null;
+      readonly letterChanges: CodecTypes['pg/jsonb@1']['input'] | null;
       readonly letterText: CodecTypes['pg/text@1']['input'] | null;
       readonly sentAt: CodecTypes['pg/timestamptz-string@1']['input'] | null;
       readonly status: 'DRAFT' | 'APPROVED' | 'SENT' | 'REPLIED' | 'INTERVIEW' | 'REJECTED';
@@ -513,6 +517,7 @@ export namespace Models {
     id: CodecTypes['pg/uuid@1']['output'];
     jobId: CodecTypes['pg/uuid@1']['output'];
     jobTitle: CodecTypes['pg/text@1']['output'] | null;
+    letterChanges: CodecTypes['pg/jsonb@1']['output'] | null;
     letterText: CodecTypes['pg/text@1']['output'] | null;
     sentAt: CodecTypes['pg/timestamptz-string@1']['output'] | null;
     status: 'DRAFT' | 'APPROVED' | 'SENT' | 'REPLIED' | 'INTERVIEW' | 'REJECTED';
@@ -681,6 +686,12 @@ type ContractBase = Omit<
                 readonly jobTitle: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly letterChanges: {
+                  readonly dataType: 'pg/jsonb';
+                  readonly codecId: 'pg/jsonb@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
@@ -1252,6 +1263,10 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly letterChanges: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/jsonb@1' };
+              };
               readonly letterText: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1326,6 +1341,7 @@ type ContractBase = Omit<
                 readonly id: { readonly column: 'id' };
                 readonly jobId: { readonly column: 'jobId' };
                 readonly jobTitle: { readonly column: 'jobTitle' };
+                readonly letterChanges: { readonly column: 'letterChanges' };
                 readonly letterText: { readonly column: 'letterText' };
                 readonly sentAt: { readonly column: 'sentAt' };
                 readonly status: { readonly column: 'status' };
