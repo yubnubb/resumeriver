@@ -23,6 +23,10 @@ export default function DashboardPage() {
       <Suspense fallback={<p className="mt-2">Loading…</p>}>
         <UserEmail />
       </Suspense>
+      <nav className="mt-6 flex gap-4 text-blue-700">
+        <a href="/documents" className="hover:underline">Documents</a>
+        <a href="/campaigns/new" className="hover:underline">New campaign</a>
+    </nav>
     </main>
   );
 }
