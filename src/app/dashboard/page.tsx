@@ -1,14 +1,19 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { ensureUser } from "@/lib/ensureUser";
 
 async function UserEmail() {
-  await connection(); // opt in to request-time rendering
+  await connection(); // request-time rendering
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  return (
-    <p className="mt-2">Signed in as {data?.claims?.email as string}</p>
-  );
+  const claims = data?.claims;
+
+  if (claims?.sub && claims.email) {
+    await ensureUser(claims.sub, claims.email as string);
+  }
+
+  return <p className="mt-2">Signed in as {claims?.email as string}</p>;
 }
 
 export default function DashboardPage() {
