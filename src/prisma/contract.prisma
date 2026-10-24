@@ -109,6 +109,8 @@ model Application {
   subject       String?
   attachmentIds Jsonb?
   letterChanges Jsonb?
+  emailBody String?
+  gmailMessageId String?
 
   @@index([userId])
   @@rls
@@ -125,5 +127,14 @@ model Campaign {
   applications Application[]
 
   @@index([userId])
+  @@rls
+}
+
+model GoogleConnection {
+  userId          Uuid              @id
+  email           String
+  refreshTokenEnc String
+  createdAt       TimestamptzString @default(now())
+
   @@rls
 }

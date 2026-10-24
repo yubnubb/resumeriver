@@ -24,6 +24,10 @@
       "model": "Document",
       "namespace": "public"
     },
+    "GoogleConnection": {
+      "model": "GoogleConnection",
+      "namespace": "public"
+    },
     "Job": {
       "model": "Job",
       "namespace": "public"
@@ -130,6 +134,13 @@
                   "kind": "scalar"
                 }
               },
+              "emailBody": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "followUpAt": {
                 "nullable": true,
                 "type": {
@@ -138,6 +149,13 @@
                 }
               },
               "gmailDraftId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "gmailMessageId": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -288,11 +306,17 @@
                 "createdAt": {
                   "column": "createdAt"
                 },
+                "emailBody": {
+                  "column": "emailBody"
+                },
                 "followUpAt": {
                   "column": "followUpAt"
                 },
                 "gmailDraftId": {
                   "column": "gmailDraftId"
+                },
+                "gmailMessageId": {
+                  "column": "gmailMessageId"
                 },
                 "id": {
                   "column": "id"
@@ -722,6 +746,57 @@
               "table": "Document"
             }
           },
+          "GoogleConnection": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "email": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "refreshTokenEnc": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "email": {
+                  "column": "email"
+                },
+                "refreshTokenEnc": {
+                  "column": "refreshTokenEnc"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "GoogleConnection"
+            }
+          },
           "Job": {
             "fields": {
               "companyId": {
@@ -987,6 +1062,11 @@
               "namespaceId": "public",
               "tableName": "Document"
             },
+            "GoogleConnection": {
+              "kind": "rls",
+              "namespaceId": "public",
+              "tableName": "GoogleConnection"
+            },
             "Job": {
               "kind": "rls",
               "namespaceId": "public",
@@ -1037,12 +1117,22 @@
                   },
                   "nullable": false
                 },
+                "emailBody": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "followUpAt": {
                   "codecId": "pg/timestamptz-string@1",
                   "dataType": "pg/timestamptz",
                   "nullable": true
                 },
                 "gmailDraftId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "gmailMessageId": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -1511,6 +1601,42 @@
               },
               "uniques": []
             },
+            "GoogleConnection": {
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-string@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "email": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "refreshTokenEnc": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "userId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "userId"
+                ]
+              },
+              "uniques": []
+            },
             "Job": {
               "columns": {
                 "companyId": {
@@ -1686,7 +1812,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4b75ba8ea52d640c6608c2dff83931a0c680aa7f32207f23ba5702f8287020aa"
+    "storageHash": "843f1043a79bb58a90a40658230e98e491c047e10a9c4d898842cf3e7ff5fa9b"
   },
   "execution": {
     "executionHash": "31d8dc7e88e4792a9cd59af3427621b4608dfb6654a3b83e96e8dff35053fee2",

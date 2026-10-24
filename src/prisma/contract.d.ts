@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'4b75ba8ea52d640c6608c2dff83931a0c680aa7f32207f23ba5702f8287020aa'>;
+  StorageHashBase<'843f1043a79bb58a90a40658230e98e491c047e10a9c4d898842cf3e7ff5fa9b'>;
 export type ExecutionHash =
   ExecutionHashBase<'31d8dc7e88e4792a9cd59af3427621b4608dfb6654a3b83e96e8dff35053fee2'>;
 export type ProfileHash =
@@ -240,8 +240,10 @@ export type FieldOutputTypes = {
       readonly companyAddress: CodecTypes['pg/text@1']['output'] | null;
       readonly companyName: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly emailBody: CodecTypes['pg/text@1']['output'] | null;
       readonly followUpAt: CodecTypes['pg/timestamptz-string@1']['output'] | null;
       readonly gmailDraftId: CodecTypes['pg/text@1']['output'] | null;
+      readonly gmailMessageId: CodecTypes['pg/text@1']['output'] | null;
       readonly id: CodecTypes['pg/uuid@1']['output'];
       readonly jobId: CodecTypes['pg/uuid@1']['output'];
       readonly jobTitle: CodecTypes['pg/text@1']['output'] | null;
@@ -282,6 +284,12 @@ export type FieldOutputTypes = {
       readonly parsed: CodecTypes['pg/jsonb@1']['output'] | null;
       readonly storagePath: CodecTypes['pg/text@1']['output'];
       readonly type: 'RESUME' | 'COVER_LETTER' | 'CERTIFICATE' | 'PORTFOLIO' | 'OTHER';
+      readonly userId: CodecTypes['pg/uuid@1']['output'];
+    };
+    readonly GoogleConnection: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly email: CodecTypes['pg/text@1']['output'];
+      readonly refreshTokenEnc: CodecTypes['pg/text@1']['output'];
       readonly userId: CodecTypes['pg/uuid@1']['output'];
     };
     readonly Job: {
@@ -308,8 +316,10 @@ export type FieldInputTypes = {
       readonly companyAddress: CodecTypes['pg/text@1']['input'] | null;
       readonly companyName: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly emailBody: CodecTypes['pg/text@1']['input'] | null;
       readonly followUpAt: CodecTypes['pg/timestamptz-string@1']['input'] | null;
       readonly gmailDraftId: CodecTypes['pg/text@1']['input'] | null;
+      readonly gmailMessageId: CodecTypes['pg/text@1']['input'] | null;
       readonly id: CodecTypes['pg/uuid@1']['input'];
       readonly jobId: CodecTypes['pg/uuid@1']['input'];
       readonly jobTitle: CodecTypes['pg/text@1']['input'] | null;
@@ -352,6 +362,12 @@ export type FieldInputTypes = {
       readonly type: 'RESUME' | 'COVER_LETTER' | 'CERTIFICATE' | 'PORTFOLIO' | 'OTHER';
       readonly userId: CodecTypes['pg/uuid@1']['input'];
     };
+    readonly GoogleConnection: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly email: CodecTypes['pg/text@1']['input'];
+      readonly refreshTokenEnc: CodecTypes['pg/text@1']['input'];
+      readonly userId: CodecTypes['pg/uuid@1']['input'];
+    };
     readonly Job: {
       readonly companyId: CodecTypes['pg/uuid@1']['input'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
@@ -376,8 +392,10 @@ export type StorageColumnTypes = {
       readonly companyAddress: CodecTypes['pg/text@1']['output'] | null;
       readonly companyName: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly emailBody: CodecTypes['pg/text@1']['output'] | null;
       readonly followUpAt: CodecTypes['pg/timestamptz-string@1']['output'] | null;
       readonly gmailDraftId: CodecTypes['pg/text@1']['output'] | null;
+      readonly gmailMessageId: CodecTypes['pg/text@1']['output'] | null;
       readonly id: CodecTypes['pg/uuid@1']['output'];
       readonly jobId: CodecTypes['pg/uuid@1']['output'];
       readonly jobTitle: CodecTypes['pg/text@1']['output'] | null;
@@ -420,6 +438,12 @@ export type StorageColumnTypes = {
       readonly type: 'RESUME' | 'COVER_LETTER' | 'CERTIFICATE' | 'PORTFOLIO' | 'OTHER';
       readonly userId: CodecTypes['pg/uuid@1']['output'];
     };
+    readonly GoogleConnection: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly email: CodecTypes['pg/text@1']['output'];
+      readonly refreshTokenEnc: CodecTypes['pg/text@1']['output'];
+      readonly userId: CodecTypes['pg/uuid@1']['output'];
+    };
     readonly Job: {
       readonly companyId: CodecTypes['pg/uuid@1']['output'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -444,8 +468,10 @@ export type StorageColumnInputTypes = {
       readonly companyAddress: CodecTypes['pg/text@1']['input'] | null;
       readonly companyName: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly emailBody: CodecTypes['pg/text@1']['input'] | null;
       readonly followUpAt: CodecTypes['pg/timestamptz-string@1']['input'] | null;
       readonly gmailDraftId: CodecTypes['pg/text@1']['input'] | null;
+      readonly gmailMessageId: CodecTypes['pg/text@1']['input'] | null;
       readonly id: CodecTypes['pg/uuid@1']['input'];
       readonly jobId: CodecTypes['pg/uuid@1']['input'];
       readonly jobTitle: CodecTypes['pg/text@1']['input'] | null;
@@ -488,6 +514,12 @@ export type StorageColumnInputTypes = {
       readonly type: 'RESUME' | 'COVER_LETTER' | 'CERTIFICATE' | 'PORTFOLIO' | 'OTHER';
       readonly userId: CodecTypes['pg/uuid@1']['input'];
     };
+    readonly GoogleConnection: {
+      readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly email: CodecTypes['pg/text@1']['input'];
+      readonly refreshTokenEnc: CodecTypes['pg/text@1']['input'];
+      readonly userId: CodecTypes['pg/uuid@1']['input'];
+    };
     readonly Job: {
       readonly companyId: CodecTypes['pg/uuid@1']['input'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
@@ -512,8 +544,10 @@ export namespace Models {
     companyAddress: CodecTypes['pg/text@1']['output'] | null;
     companyName: CodecTypes['pg/text@1']['output'] | null;
     createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    emailBody: CodecTypes['pg/text@1']['output'] | null;
     followUpAt: CodecTypes['pg/timestamptz-string@1']['output'] | null;
     gmailDraftId: CodecTypes['pg/text@1']['output'] | null;
+    gmailMessageId: CodecTypes['pg/text@1']['output'] | null;
     id: CodecTypes['pg/uuid@1']['output'];
     jobId: CodecTypes['pg/uuid@1']['output'];
     jobTitle: CodecTypes['pg/text@1']['output'] | null;
@@ -571,6 +605,13 @@ export namespace Models {
     user: public_User;
     readonly [RelationKeys]?: 'user';
   };
+  export type public_GoogleConnection = {
+    createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    email: CodecTypes['pg/text@1']['output'];
+    refreshTokenEnc: CodecTypes['pg/text@1']['output'];
+    userId: CodecTypes['pg/uuid@1']['output'];
+    readonly [RelationKeys]?: never;
+  };
   export type public_Job = {
     companyId: CodecTypes['pg/uuid@1']['output'];
     createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -603,6 +644,7 @@ export declare const models: {
     Company: Models.public_Company;
     Contact: Models.public_Contact;
     Document: Models.public_Document;
+    GoogleConnection: Models.public_GoogleConnection;
     Job: Models.public_Job;
     User: Models.public_User;
   };
@@ -659,6 +701,12 @@ type ContractBase = Omit<
                   readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly many: false;
                 };
+                readonly emailBody: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly followUpAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-string@1';
@@ -666,6 +714,12 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly gmailDraftId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly gmailMessageId: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
@@ -1050,6 +1104,39 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly GoogleConnection: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly refreshTokenEnc: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['userId'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly Job: {
               columns: {
                 readonly companyId: {
@@ -1208,6 +1295,10 @@ type ContractBase = Omit<
     readonly Company: { readonly namespace: 'public' & NamespaceId; readonly model: 'Company' };
     readonly Contact: { readonly namespace: 'public' & NamespaceId; readonly model: 'Contact' };
     readonly Document: { readonly namespace: 'public' & NamespaceId; readonly model: 'Document' };
+    readonly GoogleConnection: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'GoogleConnection';
+    };
     readonly Job: { readonly namespace: 'public' & NamespaceId; readonly model: 'Job' };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
   };
@@ -1240,6 +1331,10 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-string@1';
                 };
               };
+              readonly emailBody: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly followUpAt: {
                 readonly nullable: true;
                 readonly type: {
@@ -1248,6 +1343,10 @@ type ContractBase = Omit<
                 };
               };
               readonly gmailDraftId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly gmailMessageId: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -1336,8 +1435,10 @@ type ContractBase = Omit<
                 readonly companyAddress: { readonly column: 'companyAddress' };
                 readonly companyName: { readonly column: 'companyName' };
                 readonly createdAt: { readonly column: 'createdAt' };
+                readonly emailBody: { readonly column: 'emailBody' };
                 readonly followUpAt: { readonly column: 'followUpAt' };
                 readonly gmailDraftId: { readonly column: 'gmailDraftId' };
+                readonly gmailMessageId: { readonly column: 'gmailMessageId' };
                 readonly id: { readonly column: 'id' };
                 readonly jobId: { readonly column: 'jobId' };
                 readonly jobTitle: { readonly column: 'jobTitle' };
@@ -1588,6 +1689,40 @@ type ContractBase = Omit<
                 readonly parsed: { readonly column: 'parsed' };
                 readonly storagePath: { readonly column: 'storagePath' };
                 readonly type: { readonly column: 'type' };
+                readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
+          readonly GoogleConnection: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly refreshTokenEnc: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'GoogleConnection';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly email: { readonly column: 'email' };
+                readonly refreshTokenEnc: { readonly column: 'refreshTokenEnc' };
                 readonly userId: { readonly column: 'userId' };
               };
             };
