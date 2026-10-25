@@ -4,7 +4,6 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/prisma/db";
-import { parseResume } from "@/lib/ai/parseResume";
 
 const DOC_TYPES = ["RESUME", "COVER_LETTER", "CERTIFICATE", "PORTFOLIO", "OTHER"] as const;
 type DocType = (typeof DOC_TYPES)[number];
@@ -82,28 +81,3 @@ export async function deleteDocument(id: string) {
   revalidatePath("/documents");
 }
 
-export async function parseDocument(id: string) {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const userId = data?.claims?.sub;
-  if (!userId) return;
-
-  const doc = await db.orm.public.Document.where({ id, userId }).first();
-  if (!doc) return;
-
-  const { data: blob, error } = await supabase.storage
-    .from("documents")
-    .download(doc.storagePath);
-  if (error || !blob) return;
-
-  const buffer = Buffer.from(await blob.arrayBuffer());
-  const kind = doc.storagePath.endsWith(".pdf") ? "pdf" : "docx";
-
-  const { resume, usage } = await parseResume(buffer, kind);
-  // Log token use so you learn the real cost per résumé.
-  console.log("parseResume usage", { documentId: id, ...usage });
-
-  await db.orm.public.Document.where({ id, userId }).update({ parsed: resume });
-  revalidatePath("/documents");
-  revalidatePath(`/documents/${id}`);
-}

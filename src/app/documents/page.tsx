@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/prisma/db";
 import { UploadForm } from "./upload-form";
-import { deleteDocument, parseDocument } from "./actions";
+import { deleteDocument } from "./actions";
 import { DeleteButton } from "./delete-button";
 
 async function DocumentList() {
@@ -27,16 +27,11 @@ async function DocumentList() {
     <ul className="divide-y rounded border">
       {docs.map((d) => (
        <li key={d.id} className="flex items-center justify-between gap-4 p-3 text-sm">
-            <Link href={`/documents/${d.id}`} className="truncate hover:underline">
+            <Link href={`/documents/${d.id}/download`} prefetch={false} className="truncate hover:underline">
                 {d.fileName}
             </Link>
             <span className="flex items-center gap-4">
                 <span className="text-gray-600">{String(d.type)}</span>
-                <form action={parseDocument.bind(null, d.id)}>
-                <button type="submit" className="text-blue-700 hover:underline">
-                    {d.parsed ? "Re-parse" : "Parse"}
-                </button>
-                </form>
                 <a href={`/documents/${d.id}/download`} className="text-blue-700 hover:underline">
                 Download
                 </a>
