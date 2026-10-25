@@ -18,7 +18,13 @@ export async function createCampaign(
   const userId = data?.claims?.sub;
   if (!userId) return { error: "Please sign in again." };
 
-  const name = String(formData.get("name") ?? "").trim() || "Untitled campaign";
+  const today = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Europe/Berlin",
+  }).format(new Date());
+  const name = String(formData.get("name") ?? "").trim() || `Campaign ${today}`;
   const raw = String(formData.get("postings") ?? "");
 
   const chunks = raw
