@@ -6,18 +6,9 @@ import { db } from "@/prisma/db";
 import { letterToPdf, pdfFileName } from "@/lib/pdf/letterPdf";
 import { senderName } from "@/lib/email/body";
 import { gmailFor, buildRaw } from "@/lib/email/send";
-
-const DAILY_CAP = 15;
+import { DAILY_CAP, countSentToday } from "@/lib/sendLimit";
 
 export type SendState = { error?: string; message?: string };
-
-function berlinDay(d: Date) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(d);
-}
-// Database timestamps come back as text like "2026-10-23 14:05:01.123+00".
-function parseDbTime(s: string) {
-  return new Date(`${s.slice(0, 10)}T${s.slice(11, 19)}Z`);
-}
 
 export async function sendCard(
   id: string,
@@ -51,11 +42,7 @@ export async function sendCard(
 
   if (mode === "launch") {
     const mine = await db.orm.public.Application.where({ userId }).all();
-    const today = berlinDay(new Date());
-    const sentToday = mine.filter(
-      (a) => a.sentAt && berlinDay(parseDbTime(String(a.sentAt))) === today
-    ).length;
-    if (sentToday >= DAILY_CAP) {
+    if (countSentToday(mine) >= DAILY_CAP) {
       return { error: `Daily limit reached (${DAILY_CAP}). Try again tomorrow.` };
     }
   }
