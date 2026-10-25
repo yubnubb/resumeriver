@@ -4,7 +4,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --color-river: #106EBE;
+  --color-mint: #0FFCBE;
+  --color-ink: #0B2540;
+  --color-ink-soft: #35506B;
+  --color-pale: #EAFFF8;
+}
+
+
 @theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -126,5 +136,12 @@
   }
   html {
     @apply font-sans;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  header :focus-visible {
+    outline-color: #ffffff;
   }
 }
