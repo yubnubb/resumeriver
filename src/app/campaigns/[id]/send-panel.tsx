@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { sendCard, type SendState } from "../send-actions";
 
 export function SendPanel({
@@ -18,6 +19,11 @@ export function SendPanel({
     sendCard.bind(null, id),
     {} as SendState
   );
+
+    const router = useRouter();
+  useEffect(() => {
+    if (state.message) router.refresh();
+  }, [state.message, router]);
 
   if (status === "SENT") {
     return <p className="mt-3 text-sm text-blue-800">This application was sent.</p>;

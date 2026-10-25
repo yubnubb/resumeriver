@@ -3,12 +3,17 @@ export function contactGreeting(letterText: string | null) {
   return m ? m[0].trim() : "Dear Hiring Team,";
 }
 
-// Reads the name under "Kind regards," in the letter.
+// Reads the name under the closing line ("Kind regards," etc.).
+// Falls back to the first line of the letter if it looks like a name.
 export function senderName(letterText: string | null) {
   const m = letterText?.match(
     /(?:Kind regards|Best regards|Yours sincerely|Sincerely)[,]?\s*\n+\s*([^\n]+)/i
   );
-  return m ? m[1].trim() : null;
+  if (m) return m[1].trim();
+
+  const first = letterText?.split("\n").find((l) => l.trim())?.trim();
+  if (first && /^[\p{L}.'-]+(\s+[\p{L}.'-]+){1,3}$/u.test(first)) return first;
+  return null;
 }
 
 export function defaultEmailBody(a: {
